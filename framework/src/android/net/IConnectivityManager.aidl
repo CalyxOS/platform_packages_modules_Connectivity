@@ -258,6 +258,5 @@ interface IConnectivityManager
 
     void setTestLowTcpPollingTimerForKeepalive(long timeMs);
 
-    void setUidsAllowedTransports(in int[] uids, in long[] allowedTransportsPacked);
     boolean isUidCurrentlyDisallowedByPolicy(int uid);
 }
