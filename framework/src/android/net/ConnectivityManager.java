@@ -1502,24 +1502,6 @@ public class ConnectivityManager {
     }
 
     /**
-     * Returns whether the specified UID is blocked due to disallowed transports.
-     *
-     * @hide
-     */
-    @RequiresPermission(anyOf = {
-            NetworkStack.PERMISSION_MAINLINE_NETWORK_STACK,
-            android.Manifest.permission.NETWORK_STACK,
-            android.Manifest.permission.NETWORK_SETTINGS})
-    @SystemApi(client = MODULE_LIBRARIES)
-    public boolean isUidCurrentlyDisallowedByPolicy(int uid) {
-        try {
-            return mService.isUidCurrentlyDisallowedByPolicy(uid);
-        } catch (RemoteException e) {
-            throw e.rethrowFromSystemServer();
-        }
-    }
-
-    /**
      * Temporarily set automaticOnOff keeplaive TCP polling alarm timer to 1 second.
      *
      * TODO: Remove this when the TCP polling design is replaced with callback.
