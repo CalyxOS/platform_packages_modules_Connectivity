@@ -338,7 +338,7 @@ public class PermissionMonitor {
                 uidsPerm.put(uid, permission);
                 if (hasSdkSandbox(uid)) {
                     int sdkSandboxUid = sProcessShim.toSdkSandboxUid(uid);
-                    uidsPerm.put(sdkSandboxUid, permission);
+                    uidsPerm.put(sdkSandboxUid, PERMISSION_NONE);
                 }
             }
         }
@@ -358,7 +358,7 @@ public class PermissionMonitor {
             final int permission = appIdsPerm.get(appId) | otherNetdPerms;
             appIdsPerm.put(appId, permission);
             if (hasSdkSandbox(appId)) {
-                appIdsPerm.put(sProcessShim.toSdkSandboxUid(appId), permission);
+                appIdsPerm.put(sProcessShim.toSdkSandboxUid(appId), PERMISSION_NONE);
             }
         }
         return appIdsPerm;
@@ -398,7 +398,7 @@ public class PermissionMonitor {
             final int permission = appIdsPerm.get(appId) | PERMISSION_INTERNET;
             appIdsPerm.put(appId, permission);
             if (hasSdkSandbox(appId)) {
-                appIdsPerm.put(sProcessShim.toSdkSandboxUid(appId), permission);
+                appIdsPerm.put(sProcessShim.toSdkSandboxUid(appId), PERMISSION_NONE);
             }
         }
         for (final int uid : mSystemConfigManager.getSystemPermissionUids(UPDATE_DEVICE_STATS)) {
@@ -406,7 +406,7 @@ public class PermissionMonitor {
             final int permission = appIdsPerm.get(appId) | PERMISSION_UPDATE_DEVICE_STATS;
             appIdsPerm.put(appId, permission);
             if (hasSdkSandbox(appId)) {
-                appIdsPerm.put(sProcessShim.toSdkSandboxUid(appId), permission);
+                appIdsPerm.put(sProcessShim.toSdkSandboxUid(appId), PERMISSION_NONE);
             }
         }
         return appIdsPerm;
@@ -813,8 +813,8 @@ public class PermissionMonitor {
 
             if (hasSdkSandbox(uid)) {
                 int sdkSandboxUid = sProcessShim.toSdkSandboxUid(uid);
-                mUidToNetworkPerm.put(sdkSandboxUid, permission);
-                apps.put(sdkSandboxUid, permission);
+                mUidToNetworkPerm.put(sdkSandboxUid, PERMISSION_NONE);
+                apps.put(sdkSandboxUid, PERMISSION_NONE);
             }
             sendUidsNetworkPermission(apps, true /* add */);
         }
@@ -905,8 +905,8 @@ public class PermissionMonitor {
                 mUidToNetworkPerm.put(uid, permission);
                 apps.put(uid, permission);
                 if (sdkSandboxUid != -1) {
-                    mUidToNetworkPerm.put(sdkSandboxUid, permission);
-                    apps.put(sdkSandboxUid, permission);
+                    mUidToNetworkPerm.put(sdkSandboxUid, PERMISSION_NONE);
+                    apps.put(sdkSandboxUid, PERMISSION_NONE);
                 }
                 sendUidsNetworkPermission(apps, true);
             }
@@ -1175,7 +1175,7 @@ public class PermissionMonitor {
         netdPermissionsAppIds.put(appId, permissions);
         if (hasSdkSandbox(appId)) {
             int sdkSandboxAppId = sProcessShim.toSdkSandboxUid(appId);
-            netdPermissionsAppIds.put(sdkSandboxAppId, permissions);
+            netdPermissionsAppIds.put(sdkSandboxAppId, PERMISSION_NONE);
         }
         sendAppIdsTrafficPermission(netdPermissionsAppIds);
     }
@@ -1275,8 +1275,8 @@ public class PermissionMonitor {
                 mUidToNetworkPerm.put(uid, permission);
                 if (hasSdkSandbox(uid)) {
                     int sdkSandboxUid = sProcessShim.toSdkSandboxUid(uid);
-                    updatedUids.put(sdkSandboxUid, permission);
-                    mUidToNetworkPerm.put(sdkSandboxUid, permission);
+                    updatedUids.put(sdkSandboxUid, PERMISSION_NONE);
+                    mUidToNetworkPerm.put(sdkSandboxUid, PERMISSION_NONE);
                 }
             }
         }
