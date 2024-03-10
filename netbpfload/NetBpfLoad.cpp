@@ -332,8 +332,7 @@ static int doLoad(char** argv, char * const envp[]) {
     // V bumps the kernel requirement up to 4.19
     // see also: //system/netd/tests/kernel_test.cpp TestKernel419
     if (isAtLeastV && !isAtLeastKernelVersion(4, 19, 0)) {
-        ALOGE("Android V requires kernel 4.19.");
-        return 1;
+        ALOGW("Android V requires kernel 4.19.");
     }
 
     // Technically already required by U, but only enforce on V+
