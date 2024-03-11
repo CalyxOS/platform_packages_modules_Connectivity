@@ -257,6 +257,7 @@ import android.telephony.TelephonyManager;
 import android.text.TextUtils;
 import android.util.ArrayMap;
 import android.util.ArraySet;
+import android.util.FeatureFlagUtils;
 import android.util.LocalLog;
 import android.util.Log;
 import android.util.Pair;
@@ -378,6 +379,14 @@ import java.util.stream.Collectors;
 public class ConnectivityService extends IConnectivityManager.Stub
         implements PendingIntent.OnFinished {
     private static final String TAG = ConnectivityService.class.getSimpleName();
+
+    // TODO : remove this class when udc-mainline-prod is abandoned and android.net.flags.Flags is
+    // available here
+    /** @hide */
+    public static class Flags {
+        static final String FLAG_TRANSPORT_FIREWALL =
+                "com.android.net.flags.transport_firewall";
+    }
 
     private static final String DIAG_ARG = "--diag";
     public static final String SHORT_ARG = "--short";
@@ -615,8 +624,10 @@ public class ConnectivityService extends IConnectivityManager.Stub
                     newDenylist.stream().mapToInt(Integer::intValue).toArray());
         }
         // Tell NPMS about the changes, primarily so the firewall icon can reflect them.
-        mPolicyManager.notifyDenylistChanged(toAdd.stream().mapToInt(Integer::intValue).toArray(),
-                toRemove.stream().mapToInt(Integer::intValue).toArray());
+        if (FeatureFlagUtils.isEnabled(mContext, Flags.FLAG_TRANSPORT_FIREWALL)) {
+            mPolicyManager.notifyDenylistChanged(toAdd.stream().mapToInt(Integer::intValue).toArray(),
+                    toRemove.stream().mapToInt(Integer::intValue).toArray());
+        }
         if (DDBG) Log.d(TAG, ourTag + "end");
     }
 
@@ -2071,6 +2082,29 @@ public class ConnectivityService extends IConnectivityManager.Stub
         // To ensure uid state is synchronized with Network Policy, register for
         // NetworkPolicyManagerService events must happen prior to NetworkPolicyManagerService
         // reading existing policy from disk.
+        if (FeatureFlagUtils.isEnabled(mContext, Flags.FLAG_TRANSPORT_FIREWALL)) {
+            mPolicyCallback = new NetworkPolicyCallback() {
+                @Override
+                public void onUidBlockedReasonChanged(int uid, @BlockedReason int blockedReasons) {
+                    mHandler.sendMessage(mHandler.obtainMessage(EVENT_UID_BLOCKED_REASON_CHANGED,
+                            uid, blockedReasons));
+                }
+
+                @Override
+                public void onUidsAllowedTransportsChanged(int[] uids, long[] allowedTransports) {
+                    setUidsAllowedTransports(uids, allowedTransports);
+                }
+            };
+        } else {
+            mPolicyCallback = new NetworkPolicyCallback() {
+                @Override
+                public void onUidBlockedReasonChanged(int uid, @BlockedReason int blockedReasons) {
+                    mHandler.sendMessage(mHandler.obtainMessage(EVENT_UID_BLOCKED_REASON_CHANGED,
+                            uid, blockedReasons));
+                }
+            };
+        }
+
         mPolicyManager.registerNetworkPolicyCallback(null, mPolicyCallback);
 
         final PowerManager powerManager = (PowerManager) context.getSystemService(
@@ -3559,18 +3593,7 @@ public class ConnectivityService extends IConnectivityManager.Stub
         }
     }
 
-    private final NetworkPolicyCallback mPolicyCallback = new NetworkPolicyCallback() {
-        @Override
-        public void onUidBlockedReasonChanged(int uid, @BlockedReason int blockedReasons) {
-            mHandler.sendMessage(mHandler.obtainMessage(EVENT_UID_BLOCKED_REASON_CHANGED,
-                    uid, blockedReasons));
-        }
-
-        @Override
-        public void onUidsAllowedTransportsChanged(int[] uids, long[] allowedTransports) {
-            setUidsAllowedTransports(uids, allowedTransports);
-        }
-    };
+    private final NetworkPolicyCallback mPolicyCallback;
 
     private void handleUidBlockedReasonChanged(int uid, @BlockedReason int blockedReasons) {
         maybeNotifyNetworkBlockedForNewState(uid, blockedReasons);
