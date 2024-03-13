@@ -55,7 +55,7 @@ static Status attachProgramToCgroup(const char* programPath, const unique_fd& cg
     if (!cgroupProg.ok()) {
         return statusFromErrno(errno, fmt::format("Failed to get program from {}", programPath));
     }
-    if (android::bpf::attachProgram(type, cgroupProg, cgroupFd)) {
+    if (android::bpf::attachProgram(type, cgroupProg, cgroupFd, BPF_F_ALLOW_MULTI)) {
         return statusFromErrno(errno, fmt::format("Program {} attach failed", programPath));
     }
     return netdutils::status::ok;
@@ -134,6 +134,8 @@ static Status initPrograms(const char* cg2_path) {
     // TODO: delete the if statement once all devices should support cgroup
     // socket filter (ie. the minimum kernel version required is 4.14).
     if (bpf::isAtLeastKernelVersion(4, 14, 0)) {
+        RETURN_IF_NOT_OK(
+                attachProgramToCgroup("/sys/fs/bpf/netd_shared/prog_firewall_cgroupsock_inet_create", cg_fd, BPF_CGROUP_INET_SOCK_CREATE));
         RETURN_IF_NOT_OK(
                 attachProgramToCgroup(CGROUP_SOCKET_PROG_PATH, cg_fd, BPF_CGROUP_INET_SOCK_CREATE));
     }

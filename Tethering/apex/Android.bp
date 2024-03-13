@@ -107,6 +107,7 @@ apex {
         "block.o",
         "clatd.o",
         "dscpPolicy.o",
+        "firewall.o",
         "netd.o",
         "offload.o",
         "offload@btf.o",
