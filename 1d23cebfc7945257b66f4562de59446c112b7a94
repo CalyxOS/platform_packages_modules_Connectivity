@@ -1,5 +1,52 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efb34aa3_69cdb660",
+        "filename": "netd/BpfHandler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2024-04-06T02:33:29Z",
+      "side": 1,
+      "message": "I am unsure how we\u0027d get around not using this. If not set / left as default (0), we get EPERM. The only solution I can think of that would involve not touching the Connectivity module (which is one of the main goals of this solution), would be to set the flag on the kernel side (since I don\u0027t think there\u0027s any other place we can intercept it unfortunately)",
+      "range": {
+        "startLine": 128,
+        "startChar": 99,
+        "endLine": 128,
+        "endChar": 116
+      },
+      "revId": "1d23cebfc7945257b66f4562de59446c112b7a94",
+      "serverId": "35266860-6252-469c-a67d-185064479fc0"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da8f3127_3a2b557f",
+        "filename": "netd/BpfHandler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2024-04-06T02:33:29Z",
+      "side": 1,
+      "message": "When left enabled, this causes a native crash. Haven\u0027t found out why so far",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 81
+      },
+      "revId": "1d23cebfc7945257b66f4562de59446c112b7a94",
+      "serverId": "35266860-6252-469c-a67d-185064479fc0"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
