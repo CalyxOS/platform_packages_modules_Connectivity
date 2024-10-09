@@ -33,6 +33,42 @@
       "message": "Given they don\u0027t register it after V, is it possible to use whatever new way/mechanism they\u0027re using? If so, how simple/difficult is it?",
       "revId": "01903440eae44fe5733ecc9e6e9d08bdc964c0d5",
       "serverId": "35266860-6252-469c-a67d-185064479fc0"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaaeca0c_88cbf641",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000062
+      },
+      "writtenOn": "2024-10-09T15:10:51Z",
+      "side": 1,
+      "message": "Feel free to look into it. I\u0027m happy with it as it is for now. We were really just tacking ourselves on to the existing callback mechanism because it seemed to make sense to me - a callback about network policies is exactly what we wanted and still need. If NetworkPolicyCallback wasn\u0027t a thing, I would have created a new one. So I don\u0027t know what I would change here, or why, without doing more research. At a glance, it didn\u0027t look like whatever they\u0027re doing now would help us.",
+      "parentUuid": "7185ffd8_492edfa7",
+      "revId": "01903440eae44fe5733ecc9e6e9d08bdc964c0d5",
+      "serverId": "35266860-6252-469c-a67d-185064479fc0"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d06074e1_db1989b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000062
+      },
+      "writtenOn": "2024-10-09T15:10:51Z",
+      "side": 1,
+      "message": "I don\u0027t mind either way.",
+      "parentUuid": "0c05529a_abbcd7f2",
+      "revId": "01903440eae44fe5733ecc9e6e9d08bdc964c0d5",
+      "serverId": "35266860-6252-469c-a67d-185064479fc0"
     }
   ]
 }
