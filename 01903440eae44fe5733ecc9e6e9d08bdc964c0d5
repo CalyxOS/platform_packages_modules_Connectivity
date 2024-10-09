@@ -69,6 +69,24 @@
       "parentUuid": "0c05529a_abbcd7f2",
       "revId": "01903440eae44fe5733ecc9e6e9d08bdc964c0d5",
       "serverId": "35266860-6252-469c-a67d-185064479fc0"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f953df3_0b684882",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000062
+      },
+      "writtenOn": "2024-10-09T15:15:03Z",
+      "side": 1,
+      "message": "It\u0027s at least nice to have a useful commit title before something gets reviewed and later squashed (imo), especially if it\u0027s not just a typo or build fix or something, but an actual bug worthy of an issue. Even if/when it gets squashed, having a squashed title that isn\u0027t just \"fixup! whatever\" is nice.",
+      "parentUuid": "d06074e1_db1989b4",
+      "revId": "01903440eae44fe5733ecc9e6e9d08bdc964c0d5",
+      "serverId": "35266860-6252-469c-a67d-185064479fc0"
     }
   ]
 }
