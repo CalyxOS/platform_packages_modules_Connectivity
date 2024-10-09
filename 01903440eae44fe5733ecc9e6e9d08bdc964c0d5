@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c05529a_abbcd7f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2024-10-09T15:00:46Z",
+      "side": 1,
+      "message": "I know you mentioned in the commit message we could squash it. Do you have a preference?",
+      "revId": "01903440eae44fe5733ecc9e6e9d08bdc964c0d5",
+      "serverId": "35266860-6252-469c-a67d-185064479fc0"
+    }
+  ]
+}
