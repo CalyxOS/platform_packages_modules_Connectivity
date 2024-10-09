@@ -141,6 +141,24 @@
       "parentUuid": "6d02fb02_66b88f51",
       "revId": "01903440eae44fe5733ecc9e6e9d08bdc964c0d5",
       "serverId": "35266860-6252-469c-a67d-185064479fc0"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d92606d9_87c910ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000062
+      },
+      "writtenOn": "2024-10-09T15:25:55Z",
+      "side": 1,
+      "message": "Sounds fair. In this case it\u0027s a pretty small change so we wouldn\u0027t lose much of anything even if it wasn\u0027t mentioned in a squashed commit message (which can become unwieldy), especially since I also put a comment.",
+      "parentUuid": "67fd8a96_54099f99",
+      "revId": "01903440eae44fe5733ecc9e6e9d08bdc964c0d5",
+      "serverId": "35266860-6252-469c-a67d-185064479fc0"
     }
   ]
 }
