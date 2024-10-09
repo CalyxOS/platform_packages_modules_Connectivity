@@ -105,6 +105,24 @@
       "parentUuid": "aaaeca0c_88cbf641",
       "revId": "01903440eae44fe5733ecc9e6e9d08bdc964c0d5",
       "serverId": "35266860-6252-469c-a67d-185064479fc0"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d02fb02_66b88f51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2024-10-09T15:21:26Z",
+      "side": 1,
+      "message": "fixup! is useful for rebase autosquash. Personally think what you\u0027re saying makes sense but in the description instead in that scenario. Since neither of us mind as it stands, let\u0027s leave this open and someone else can decide",
+      "parentUuid": "0f953df3_0b684882",
+      "revId": "01903440eae44fe5733ecc9e6e9d08bdc964c0d5",
+      "serverId": "35266860-6252-469c-a67d-185064479fc0"
     }
   ]
 }
