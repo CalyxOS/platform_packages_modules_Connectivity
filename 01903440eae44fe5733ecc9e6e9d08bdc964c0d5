@@ -16,6 +16,23 @@
       "message": "I know you mentioned in the commit message we could squash it. Do you have a preference?",
       "revId": "01903440eae44fe5733ecc9e6e9d08bdc964c0d5",
       "serverId": "35266860-6252-469c-a67d-185064479fc0"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7185ffd8_492edfa7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2024-10-09T15:02:35Z",
+      "side": 1,
+      "message": "Given they don\u0027t register it after V, is it possible to use whatever new way/mechanism they\u0027re using? If so, how simple/difficult is it?",
+      "revId": "01903440eae44fe5733ecc9e6e9d08bdc964c0d5",
+      "serverId": "35266860-6252-469c-a67d-185064479fc0"
     }
   ]
 }
