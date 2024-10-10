@@ -212,6 +212,24 @@
       "parentUuid": "ccb47192_ecff01e9",
       "revId": "01903440eae44fe5733ecc9e6e9d08bdc964c0d5",
       "serverId": "35266860-6252-469c-a67d-185064479fc0"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37eca352_72578a90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000062
+      },
+      "writtenOn": "2024-10-10T18:47:15Z",
+      "side": 1,
+      "message": "Yes, it should go to Lineage too. I guess we don\u0027t have a typically-used hashtag for that...",
+      "parentUuid": "9fa537d6_88fe0f8c",
+      "revId": "01903440eae44fe5733ecc9e6e9d08bdc964c0d5",
+      "serverId": "35266860-6252-469c-a67d-185064479fc0"
     }
   ]
 }
