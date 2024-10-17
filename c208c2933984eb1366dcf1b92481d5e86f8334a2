@@ -16,6 +16,24 @@
       "message": "Another one I\u0027m not sure if we still need",
       "revId": "c208c2933984eb1366dcf1b92481d5e86f8334a2",
       "serverId": "35266860-6252-469c-a67d-185064479fc0"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7491b168_26f29a32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2024-10-17T20:58:25Z",
+      "side": 1,
+      "message": "With our current firewall, do we care whether an app in the product partition has PERMISSION_SYSTEM by default?",
+      "parentUuid": "f4c5d08e_39fab734",
+      "revId": "c208c2933984eb1366dcf1b92481d5e86f8334a2",
+      "serverId": "35266860-6252-469c-a67d-185064479fc0"
     }
   ]
 }
