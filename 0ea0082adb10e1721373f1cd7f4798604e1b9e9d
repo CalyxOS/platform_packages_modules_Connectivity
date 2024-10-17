@@ -52,6 +52,24 @@
       "parentUuid": "ea7a1024_11b8421a",
       "revId": "0ea0082adb10e1721373f1cd7f4798604e1b9e9d",
       "serverId": "35266860-6252-469c-a67d-185064479fc0"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1650966_eeda39d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2024-10-17T21:12:29Z",
+      "side": 1,
+      "message": "It should abandoned or reverted once the patch above is merged. The code can start reading this again once we\u0027ve cleared it since at that stage it would be legitimately set by whatever sets this rather than us",
+      "parentUuid": "2008008c_4030d78e",
+      "revId": "0ea0082adb10e1721373f1cd7f4798604e1b9e9d",
+      "serverId": "35266860-6252-469c-a67d-185064479fc0"
     }
   ]
 }
