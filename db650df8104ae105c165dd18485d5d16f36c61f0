@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6190fb96_96faaad6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2024-10-17T23:14:56Z",
+      "side": 1,
+      "message": "31366: Clear restricted networking mode allowlist | https://review.calyxos.org/c/CalyxOS/platform_calyx-sdk/+/31366",
+      "revId": "db650df8104ae105c165dd18485d5d16f36c61f0",
+      "serverId": "35266860-6252-469c-a67d-185064479fc0"
+    }
+  ]
+}
