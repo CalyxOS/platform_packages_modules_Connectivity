@@ -52,6 +52,24 @@
       "parentUuid": "7491b168_26f29a32",
       "revId": "c208c2933984eb1366dcf1b92481d5e86f8334a2",
       "serverId": "35266860-6252-469c-a67d-185064479fc0"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6ae1ca3_7563a0aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2024-10-17T21:09:53Z",
+      "side": 1,
+      "message": "Note that neither of those have the `INTERNET` perm by design, but yes, ok to keep it around for one last version before those are dropped.",
+      "parentUuid": "78c7db28_9e5ca27c",
+      "revId": "c208c2933984eb1366dcf1b92481d5e86f8334a2",
+      "serverId": "35266860-6252-469c-a67d-185064479fc0"
     }
   ]
 }
