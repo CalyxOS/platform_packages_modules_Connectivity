@@ -16,6 +16,24 @@
       "message": "I thought we had dropped this change, but now I\u0027m confused whether it wasn\u0027t or is still needed?",
       "revId": "0ea0082adb10e1721373f1cd7f4798604e1b9e9d",
       "serverId": "35266860-6252-469c-a67d-185064479fc0"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea7a1024_11b8421a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2024-10-17T20:26:16Z",
+      "side": 1,
+      "message": "https://gitlab.com/CalyxOS/calyxos/-/issues/2192\nhttps://gitlab.com/CalyxOS/calyxos/-/issues/2637\nhttps://review.calyxos.org/c/CalyxOS/platform_calyx-sdk/+/31371",
+      "parentUuid": "7d2d9dcb_737106b4",
+      "revId": "0ea0082adb10e1721373f1cd7f4798604e1b9e9d",
+      "serverId": "35266860-6252-469c-a67d-185064479fc0"
     }
   ]
 }
