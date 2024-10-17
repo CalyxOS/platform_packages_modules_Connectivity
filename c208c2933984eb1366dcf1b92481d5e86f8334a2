@@ -34,6 +34,24 @@
       "parentUuid": "f4c5d08e_39fab734",
       "revId": "c208c2933984eb1366dcf1b92481d5e86f8334a2",
       "serverId": "35266860-6252-469c-a67d-185064479fc0"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78c7db28_9e5ca27c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000062
+      },
+      "writtenOn": "2024-10-17T21:08:05Z",
+      "side": 1,
+      "message": "I was trying to figure out the practical effect of this.\n\nFrom the android13 variant of this change, one of the comments tells me that we still have a few packages that were affected then and would be affected now:\n- com.aurora.services\n- org.fdroid.fdroid.privileged\n\n`dumpsys package` indicates they have `targetSdk\u003d25` and are in `/product/priv-app`, so I think without this, they\u0027d be granted system networking permission. We should probably keep this.",
+      "parentUuid": "7491b168_26f29a32",
+      "revId": "c208c2933984eb1366dcf1b92481d5e86f8334a2",
+      "serverId": "35266860-6252-469c-a67d-185064479fc0"
     }
   ]
 }
