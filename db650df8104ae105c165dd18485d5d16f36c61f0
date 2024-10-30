@@ -52,6 +52,24 @@
       "parentUuid": "c03443c7_e33f6977",
       "revId": "db650df8104ae105c165dd18485d5d16f36c61f0",
       "serverId": "35266860-6252-469c-a67d-185064479fc0"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56e937f4_baf8e2d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000062
+      },
+      "writtenOn": "2024-10-30T16:58:42Z",
+      "side": 1,
+      "message": "Yes, although first I think we should verify that this change:\n1) fixes at least one of calyxos#2192 / calyxos#2638,\n2) doesn\u0027t somehow result in unanticipated granting of system-level permission to UIDs that aren\u0027t even on the list.",
+      "parentUuid": "01094a6b_0e9e3c24",
+      "revId": "db650df8104ae105c165dd18485d5d16f36c61f0",
+      "serverId": "35266860-6252-469c-a67d-185064479fc0"
     }
   ]
 }
