@@ -34,6 +34,24 @@
       "parentUuid": "6190fb96_96faaad6",
       "revId": "db650df8104ae105c165dd18485d5d16f36c61f0",
       "serverId": "35266860-6252-469c-a67d-185064479fc0"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01094a6b_0e9e3c24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2024-10-30T15:46:29Z",
+      "side": 1,
+      "message": "@tommy@calyxinstitute.org can confirm. My understanding is that we can merge this now since we don\u0027t use the value anymore and it\u0027ll be cleared by the migration. Going forward it should only be used in whatever cases AOSP does in which case it should be safe/correct for this code to return to being used the way AOSP does",
+      "parentUuid": "c03443c7_e33f6977",
+      "revId": "db650df8104ae105c165dd18485d5d16f36c61f0",
+      "serverId": "35266860-6252-469c-a67d-185064479fc0"
     }
   ]
 }
