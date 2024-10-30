@@ -16,6 +16,24 @@
       "message": "31366: Clear restricted networking mode allowlist | https://review.calyxos.org/c/CalyxOS/platform_calyx-sdk/+/31366",
       "revId": "db650df8104ae105c165dd18485d5d16f36c61f0",
       "serverId": "35266860-6252-469c-a67d-185064479fc0"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c03443c7_e33f6977",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2024-10-30T15:38:01Z",
+      "side": 1,
+      "message": "Now that the above is merged and will ship in 5.12.2 and 6.0.2, what do we do with this Connectivity commit?",
+      "parentUuid": "6190fb96_96faaad6",
+      "revId": "db650df8104ae105c165dd18485d5d16f36c61f0",
+      "serverId": "35266860-6252-469c-a67d-185064479fc0"
     }
   ]
 }
