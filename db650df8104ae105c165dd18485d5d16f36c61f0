@@ -70,6 +70,24 @@
       "parentUuid": "01094a6b_0e9e3c24",
       "revId": "db650df8104ae105c165dd18485d5d16f36c61f0",
       "serverId": "35266860-6252-469c-a67d-185064479fc0"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5929f48f_a3c31aba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2024-10-31T19:39:50Z",
+      "side": 1,
+      "message": "2638 still is reproducible but I would be surprised if related. I guess we can leave it open while it is investigated",
+      "parentUuid": "56e937f4_baf8e2d0",
+      "revId": "db650df8104ae105c165dd18485d5d16f36c61f0",
+      "serverId": "35266860-6252-469c-a67d-185064479fc0"
     }
   ]
 }
