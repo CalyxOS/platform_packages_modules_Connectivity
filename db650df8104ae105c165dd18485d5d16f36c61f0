@@ -106,6 +106,24 @@
       "parentUuid": "5929f48f_a3c31aba",
       "revId": "db650df8104ae105c165dd18485d5d16f36c61f0",
       "serverId": "35266860-6252-469c-a67d-185064479fc0"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f81e60d7_07526ed5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2024-11-01T17:32:19Z",
+      "side": 1,
+      "message": "and 2192 is handled by the migration",
+      "parentUuid": "a040930b_d2b8cffc",
+      "revId": "db650df8104ae105c165dd18485d5d16f36c61f0",
+      "serverId": "35266860-6252-469c-a67d-185064479fc0"
     }
   ]
 }
