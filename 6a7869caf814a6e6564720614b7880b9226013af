@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b25010b_872d2fa8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000062
+      },
+      "writtenOn": "2024-12-06T15:39:06Z",
+      "side": 1,
+      "message": "Not certain if this is interfering with the firewall status bar icon when an app is blocked for transport-related reasons, or if that\u0027s some other issue or emulator quirk. Would need testing. Otherwise this seems to work.",
+      "revId": "6a7869caf814a6e6564720614b7880b9226013af",
+      "serverId": "35266860-6252-469c-a67d-185064479fc0"
+    }
+  ]
+}
