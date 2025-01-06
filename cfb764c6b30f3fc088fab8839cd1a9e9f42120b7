@@ -34,6 +34,23 @@
       "parentUuid": "936ebfdb_d4f938e6",
       "revId": "cfb764c6b30f3fc088fab8839cd1a9e9f42120b7",
       "serverId": "35266860-6252-469c-a67d-185064479fc0"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "458439cb_9b916140",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000062
+      },
+      "writtenOn": "2025-01-06T22:23:53Z",
+      "side": 1,
+      "message": "\"Works\" means passing smoke test, and device starts and can use Orbot VPN successfully (DDG: \"Your IP address is unavailable\"); lockdown functionality also works, blocking internet when Orbot is disconnected. Test device was Moto G42 hawao.",
+      "revId": "cfb764c6b30f3fc088fab8839cd1a9e9f42120b7",
+      "serverId": "35266860-6252-469c-a67d-185064479fc0"
     }
   ]
 }
