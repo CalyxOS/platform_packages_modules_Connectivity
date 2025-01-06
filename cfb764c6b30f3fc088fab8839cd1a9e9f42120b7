@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "936ebfdb_d4f938e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000062
+      },
+      "writtenOn": "2025-01-06T22:01:47Z",
+      "side": 1,
+      "message": "Apparently we were only missing this one patch: [Drop packets to VPN address ingressing via non-VPN interface](https://android.googlesource.com/platform/packages/modules/Connectivity/+/1a0dd8ccde%5E%21/)\n\nEverything else was redundant.",
+      "revId": "cfb764c6b30f3fc088fab8839cd1a9e9f42120b7",
+      "serverId": "35266860-6252-469c-a67d-185064479fc0"
+    }
+  ]
+}
