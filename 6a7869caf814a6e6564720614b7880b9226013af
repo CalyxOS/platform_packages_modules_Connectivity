@@ -52,6 +52,24 @@
       "parentUuid": "d8cfc8fe_79f9e3a6",
       "revId": "6a7869caf814a6e6564720614b7880b9226013af",
       "serverId": "35266860-6252-469c-a67d-185064479fc0"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15d7f22e_0054a2b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000062
+      },
+      "writtenOn": "2025-06-13T14:53:02Z",
+      "side": 1,
+      "message": "Never mind, this is not a new problem. I added an issue: https://gitlab.com/CalyxOS/calyxos/-/issues/3334",
+      "parentUuid": "b6c7f2ac_d7bcab35",
+      "revId": "6a7869caf814a6e6564720614b7880b9226013af",
+      "serverId": "35266860-6252-469c-a67d-185064479fc0"
     }
   ]
 }
