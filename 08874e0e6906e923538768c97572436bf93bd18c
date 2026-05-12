@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1761b76d_14b5a620",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2026-05-12T23:25:31Z",
+      "side": 1,
+      "message": "```\nadb shell dumpsys connectivity | grep \"Close QUIC\"\nClose QUIC connection: false\n```",
+      "revId": "08874e0e6906e923538768c97572436bf93bd18c",
+      "serverId": "35266860-6252-469c-a67d-185064479fc0"
+    }
+  ]
+}
