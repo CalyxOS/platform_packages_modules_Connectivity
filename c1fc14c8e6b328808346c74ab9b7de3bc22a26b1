@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f52347dc_13b77a3e",
+        "filename": "service/src/com/android/server/ConnectivityService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2739,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2026-05-13T17:24:27Z",
+      "side": 1,
+      "message": "I didn\u0027t know there is a `isFeatureNotChickenedOut` method. So the feature isn\u0027t actually enabled? But it isn\u0027t chickened out?\n\nDid you actually try the PoC or just check the adb state? I guess there\u0027s no downsides to disabling quic closing?",
+      "revId": "c1fc14c8e6b328808346c74ab9b7de3bc22a26b1",
+      "serverId": "35266860-6252-469c-a67d-185064479fc0"
+    }
+  ]
+}
