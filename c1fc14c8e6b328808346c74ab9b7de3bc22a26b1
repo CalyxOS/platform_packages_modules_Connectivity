@@ -34,6 +34,24 @@
       "parentUuid": "f52347dc_13b77a3e",
       "revId": "c1fc14c8e6b328808346c74ab9b7de3bc22a26b1",
       "serverId": "35266860-6252-469c-a67d-185064479fc0"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e44b61_5742e337",
+        "filename": "service/src/com/android/server/ConnectivityService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2739,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2026-06-01T17:53:42Z",
+      "side": 1,
+      "message": "PoC testing doesn\u0027t have to block this change.",
+      "parentUuid": "d6023ae4_8adf8fe1",
+      "revId": "c1fc14c8e6b328808346c74ab9b7de3bc22a26b1",
+      "serverId": "35266860-6252-469c-a67d-185064479fc0"
     }
   ]
 }
