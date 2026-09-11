@@ -66,7 +66,7 @@
     <integer translatable="false" name="config_reservedPrivilegedKeepaliveSlots">2</integer>
 
     <!-- Allowed unprivileged keepalive slots per uid. -->
-    <integer translatable="false" name="config_allowedUnprivilegedKeepalivePerUid">2</integer>
+    <integer translatable="false" name="config_allowedUnprivilegedKeepalivePerUid">0</integer>
 
     <!-- Default value for ConnectivityManager.getMultipathPreference() on metered networks. Actual
          device behaviour is controlled by the metered multipath preference in
