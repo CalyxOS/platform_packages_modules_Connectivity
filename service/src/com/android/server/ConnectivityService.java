@@ -687,6 +687,8 @@ public class ConnectivityService extends IConnectivityManager.Stub
                 }
             }
         }
+        // Also covers the case where there are no networks at all.
+        updateUidDenylist("setUidsAllowedTransports: ");
         if (DDBG) Log.d(TAG, "setUidsAllowedTransports: Processed " + uids.length + " UIDs.");
     }
 
@@ -708,17 +710,24 @@ public class ConnectivityService extends IConnectivityManager.Stub
         ensureRunningOnConnectivityServiceThread();
 
         final var netId = nai.network.netId;
-        final var ourTag = "updateDisallowedUidsForNetwork(" + netId + "): ";
-        if (DDBG) Log.d(TAG, ourTag + "begin");
         final var disallowedUids = getUidsDisallowedByPolicyForNetwork(nai);
-        final Set<Integer> prevDenylist;
-        final Set<Integer> newDenylist = new ArraySet<Integer>();
         synchronized (mNetworkForNetId) {
-            prevDenylist = mLastDisallowedUidsDenylist;
             if (mNetworkForNetId.contains(netId)) {
                 // Only store the disallowed UIDs if this network still exists.
                 mNetIdToDisallowedUids.put(netId, disallowedUids);
             }
+        }
+        updateUidDenylist("updateDisallowedUidsForNetwork(" + netId + "): ");
+    }
+
+    private void updateUidDenylist(@NonNull final String ourTag) {
+        ensureRunningOnConnectivityServiceThread();
+
+        if (DDBG) Log.d(TAG, ourTag + "begin");
+        final Set<Integer> prevDenylist;
+        final Set<Integer> newDenylist = new ArraySet<Integer>();
+        synchronized (mNetworkForNetId) {
+            prevDenylist = mLastDisallowedUidsDenylist;
             for (final var entry : mNetIdToDisallowedUids.entrySet()) {
                 final var entryNetId = entry.getKey();
                 final var entryDisallowedUids = entry.getValue();
@@ -738,6 +747,15 @@ public class ConnectivityService extends IConnectivityManager.Stub
                         newDenylist.add(uid);
                     }
                 });
+            }
+            // UIDs that are not allowed on any transport are denied even when no network
+            // exists. Otherwise the denylist (and the firewall icon) is empty while offline.
+            for (int i = 0; i < mUidAllowedTransports.size(); i++) {
+                final int uid = mUidAllowedTransports.keyAt(i);
+                if (mUidAllowedTransports.valueAt(i) == 0L
+                        && !mPermissionMonitor.hasRestrictedNetworksPermission(uid)) {
+                    newDenylist.add(uid);
+                }
             }
             mLastDisallowedUidsDenylist = Collections.unmodifiableSet(newDenylist);
         }
