@@ -648,21 +648,16 @@ public class ConnectivityService extends IConnectivityManager.Stub
     /** Map of UID to its bit-packed allowed transports. */
     private SparseLongArray mUidAllowedTransports = new SparseLongArray();
 
-    /** Lock guarding the netId-keyed policy maps below. */
-    private final Object mNetIdToUidsLock = new Object();
-
     /** Allowed UID ranges provided to Netd, tracked based on the netId to which they belong. */
-    @GuardedBy("mNetIdToUidsLock")
-    private Map<Integer, NativeUidRangeConfig> mNetIdToAllowlist =
-            new HashMap<Integer, NativeUidRangeConfig>();
+    private final Map<Integer, NativeUidRangeConfig> mNetIdToAllowlist =
+            new ConcurrentHashMap<>();
 
     /**
      * UIDs that we wish to be denied access to networks based on certain policies, grouped by the
      * netId to which they belong. Used to prevent affected UIDs from getting online through a VPN
      * or from receiving incoming traffic when their active network is denied to them.
      */
-    @GuardedBy("mNetIdToUidsLock")
-    private Map<Integer, List<Integer>> mNetIdToDisallowedUids = new HashMap<>();
+    private final Map<Integer, List<Integer>> mNetIdToDisallowedUids = new ConcurrentHashMap<>();
 
     private void setUidsAllowedTransports(@NonNull final int[] uids,
             @NonNull final long[] allowedTransportsPacked) {
@@ -695,7 +690,7 @@ public class ConnectivityService extends IConnectivityManager.Stub
 
     // The last UID denylist that we supplied to BPF.
     // To support access across threads, do not modify after assignment.
-    private Set<Integer> mLastDisallowedUidsDenylist = Set.of();
+    private volatile Set<Integer> mLastDisallowedUidsDenylist = Set.of();
 
     /**
      * Computes which policies apply to the given network to determine which UIDs should be
@@ -716,43 +711,39 @@ public class ConnectivityService extends IConnectivityManager.Stub
         final var disallowedUids = getUidsDisallowedByPolicyForNetwork(nai);
         final Set<Integer> prevDenylist;
         final Set<Integer> newDenylist = new ArraySet<Integer>();
-        synchronized (mNetIdToUidsLock) {
-            prevDenylist = mLastDisallowedUidsDenylist;
-            if (getNetworkAgentInfoForNetId(netId) != null) {
-                // Only store the disallowed UIDs if this network still exists.
-                mNetIdToDisallowedUids.put(netId, disallowedUids);
-            }
-            for (final var entry : mNetIdToDisallowedUids.entrySet()) {
-                final var entryNetId = entry.getKey();
-                final var entryDisallowedUids = entry.getValue();
-                entryDisallowedUids.forEach(uid -> {
-                    if (mPermissionMonitor.hasRestrictedNetworksPermission(uid)) {
-                        // Skip denylist for UIDs with restricted networks permission.
-                        return;
-                    }
-                    // Disallowing UIDs is only applicable if the network is the UID's active
-                    // network. For us, a VPN that is still connecting should still be considered,
-                    // because it is *about* to become the active network, and we are reacting
-                    // early. If we do not include connecting VPNs, we get no result.
-                    // Also, if we don't know the active network, denying is fine for now.
-                    final var activeNetwork = getActiveNetworkOrConnectingVpnForUidInternal(
-                            uid, true /* ignoreBlocked */);
-                    if (activeNetwork == null || entryNetId == activeNetwork.netId) {
-                        newDenylist.add(uid);
-                    }
-                });
-            }
-            mLastDisallowedUidsDenylist = Collections.unmodifiableSet(newDenylist);
+        prevDenylist = mLastDisallowedUidsDenylist;
+        if (getNetworkAgentInfoForNetId(netId) != null) {
+            // Only store the disallowed UIDs if this network still exists.
+            mNetIdToDisallowedUids.put(netId, disallowedUids);
         }
+        for (final var entry : mNetIdToDisallowedUids.entrySet()) {
+            final var entryNetId = entry.getKey();
+            final var entryDisallowedUids = entry.getValue();
+            entryDisallowedUids.forEach(uid -> {
+                if (mPermissionMonitor.hasRestrictedNetworksPermission(uid)) {
+                    // Skip denylist for UIDs with restricted networks permission.
+                    return;
+                }
+                // Disallowing UIDs is only applicable if the network is the UID's active
+                // network. For us, a VPN that is still connecting should still be considered,
+                // because it is *about* to become the active network, and we are reacting
+                // early. If we do not include connecting VPNs, we get no result.
+                // Also, if we don't know the active network, denying is fine for now.
+                final var activeNetwork = getActiveNetworkOrConnectingVpnForUidInternal(
+                        uid, true /* ignoreBlocked */);
+                if (activeNetwork == null || entryNetId == activeNetwork.netId) {
+                    newDenylist.add(uid);
+                }
+            });
+        }
+        mLastDisallowedUidsDenylist = Collections.unmodifiableSet(newDenylist);
         // NOTE: Setting UID rules individually is exponentially faster than replacing the whole
         // firewall chain for some reason (<1ms vs 10+ms, even with few UIDs for the latter
         // and hundreds for the former).
         final var toAdd = newDenylist.stream().filter(uid -> !prevDenylist.contains(uid))
                 .collect(Collectors.toSet());
         if (DDBG) {
-            synchronized (mNetIdToUidsLock) {
-                Log.d(TAG, ourTag + "Disallowed UIDs per netId: " + mNetIdToDisallowedUids);
-            }
+            Log.d(TAG, ourTag + "Disallowed UIDs per netId: " + mNetIdToDisallowedUids);
             Log.d(TAG, ourTag + "Prev denylist: " + prevDenylist);
             Log.d(TAG, ourTag + "New denylist: " + newDenylist);
         }
@@ -826,28 +817,26 @@ public class ConnectivityService extends IConnectivityManager.Stub
                 : newDefaultNetwork.network.netId;
         final var configs = new ArrayList<Pair<NativeUidRangeConfig, NativeUidRangeConfig>>();
         final var networksForUpdateDisallowedUids = new ArrayList<NetworkAgentInfo>();
-        synchronized (mNetIdToUidsLock) {
-            for (final var config : mNetIdToAllowlist.values()) {
-                final var configIsDefault =
-                        config.subPriority == PREFERENCE_ORDER_LOWEST_WITH_DEFAULT;
-                final int subPriority;
-                if (configIsDefault && !Objects.equals(config.netId, defaultNetId)) {
-                    // Remove and replace any existing rules with a subPriority for default.
-                    subPriority = PREFERENCE_ORDER_IRRELEVANT_BECAUSE_NOT_DEFAULT;
-                } else if (!configIsDefault && Objects.equals(config.netId, defaultNetId)) {
-                    // Remove and replace any existing rules with a subPriority for default.
-                    subPriority = PREFERENCE_ORDER_LOWEST_WITH_DEFAULT;
-                } else {
-                    continue;
-                }
-                final var newConfig =
-                        new NativeUidRangeConfig(config.netId, config.uidRanges, subPriority);
-                mNetIdToAllowlist.put(newConfig.netId, newConfig);
-                configs.add(new Pair<>(config, newConfig));
-                final var nai = getNetworkAgentInfoForNetId(config.netId);
-                if (nai != null) {
-                    networksForUpdateDisallowedUids.add(nai);
-                }
+        for (final var config : mNetIdToAllowlist.values()) {
+            final var configIsDefault =
+                    config.subPriority == PREFERENCE_ORDER_LOWEST_WITH_DEFAULT;
+            final int subPriority;
+            if (configIsDefault && !Objects.equals(config.netId, defaultNetId)) {
+                // Remove and replace any existing rules with a subPriority for default.
+                subPriority = PREFERENCE_ORDER_IRRELEVANT_BECAUSE_NOT_DEFAULT;
+            } else if (!configIsDefault && Objects.equals(config.netId, defaultNetId)) {
+                // Remove and replace any existing rules with a subPriority for default.
+                subPriority = PREFERENCE_ORDER_LOWEST_WITH_DEFAULT;
+            } else {
+                continue;
+            }
+            final var newConfig =
+                    new NativeUidRangeConfig(config.netId, config.uidRanges, subPriority);
+            mNetIdToAllowlist.put(newConfig.netId, newConfig);
+            configs.add(new Pair<>(config, newConfig));
+            final var nai = getNetworkAgentInfoForNetId(config.netId);
+            if (nai != null) {
+                networksForUpdateDisallowedUids.add(nai);
             }
         }
         for (final var pair : configs) {
@@ -880,10 +869,8 @@ public class ConnectivityService extends IConnectivityManager.Stub
         if (DDBG) Log.d(TAG, ourTag + "begin");
         final var config = getAllowlistedNativeUidRangeConfigForNetwork(nai);
         final NativeUidRangeConfig lastConfig;
-        synchronized (mNetIdToUidsLock) {
-            lastConfig = mNetIdToAllowlist.get(netId);
-            mNetIdToAllowlist.put(netId, config);
-        }
+        lastConfig = mNetIdToAllowlist.get(netId);
+        mNetIdToAllowlist.put(netId, config);
         try {
             if (config.uidRanges != null && config.uidRanges.length > 0) {
                 mNetd.networkAddUidRangesParcel(config);
@@ -6558,10 +6545,8 @@ public class ConnectivityService extends IConnectivityManager.Stub
             loge("Error connecting NetworkAgent");
             mNetworkAgentInfos.remove(nai.network);
             final boolean wasDefault = isDefaultNetwork(nai);
-            synchronized (mNetIdToUidsLock) {
-                mNetIdToAllowlist.remove(nai.network.getNetId());
-                mNetIdToDisallowedUids.remove(nai.network.getNetId());
-            }
+            mNetIdToAllowlist.remove(nai.network.getNetId());
+            mNetIdToDisallowedUids.remove(nai.network.getNetId());
             updateDisallowedUidsForNetwork(nai);
             mNetIdManager.releaseNetId(nai.network.getNetId());
             // Just in case.
@@ -6707,12 +6692,10 @@ public class ConnectivityService extends IConnectivityManager.Stub
             mHandler.removeMessages(EVENT_TIMEOUT_NETWORK_SUSPENDED, nai);
         }
         nai.clatd.update();
-        synchronized (mNetIdToUidsLock) {
-            // Remove the policy state for this network, but don't mark the netId as available
-            // until we've told netd to delete it below.
-            mNetIdToAllowlist.remove(nai.network.getNetId());
-            mNetIdToDisallowedUids.remove(nai.network.getNetId());
-        }
+        // Remove the policy state for this network, but don't mark the netId as available
+        // until we've told netd to delete it below.
+        mNetIdToAllowlist.remove(nai.network.getNetId());
+        mNetIdToDisallowedUids.remove(nai.network.getNetId());
         updateDisallowedUidsForNetwork(nai);
         propagateUnderlyingNetworkCapabilities(nai.network);
         // Update allowed network lists in netd. This should be called after removing nai
